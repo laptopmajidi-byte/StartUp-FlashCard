@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StartUp 1 Flash Cards · Step by step</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#0a0a22;color:#fbeff6;font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+.w{max-width:820px;margin:0 auto;padding:22px 16px 70px}h1{font-size:30px;margin:0 0 4px;color:#ffd3e8}h2{font-size:22px;color:#ffd3e8;margin:34px 0 8px;border-bottom:1px solid rgba(240,140,186,.3);padding-bottom:6px}
+.s{color:#b3a6cf;font-size:14px}ol{padding-left:22px}li{margin:8px 0}code,.k{background:rgba(240,140,186,.15);padding:2px 7px;border-radius:7px;font-family:Consolas,monospace;font-size:14px}
+.box{border:1px solid rgba(240,140,186,.35);background:rgba(38,26,84,.55);border-radius:14px;padding:12px 16px;margin:12px 0}.warn{border-color:rgba(245,194,107,.6)}.warn b{color:#ffd9a0}
+</style></head><body><div class="w">
+<h1>StartUp 1 Flash Cards</h1><div class="s">Step by step: build the app, then sell it to students</div>
+
+<h2>Part 1 · One-time setup (about 40 minutes)</h2>
+<ol>
+<li><b>Make a GitHub account</b> at github.com (free). Install <b>GitHub Desktop</b> from desktop.github.com and sign in. You will need your VPN on.</li>
+<li><b>Unzip</b> <code>startup1-flashcards-apk.zip</code> to a folder on your computer.</li>
+<li><b>Add your audio.</b> Copy your <code>audio</code> folder into the <code>www</code> folder, so you have <code>www/audio/w001.mp3</code>.</li>
+<li><b>Set your details.</b> Open <code>www/config.js</code> in Notepad. Your Telegram ID, phone and card are already filled in. Change only the last line: replace <code>YOUR_GITHUB_NAME</code> with your GitHub username and <code>YOUR_REPO</code> with <code>startup1-flashcards</code>. Save.</li>
+<li><b>Create the repository.</b> In GitHub Desktop: File → New repository. Name: <code>startup1-flashcards</code>. Local path: any folder. Create.</li>
+<li><b>Copy the project in.</b> Copy everything from the unzipped folder (including the hidden <code>.github</code> folder) into the new repository folder.</li>
+<li><b>Upload.</b> GitHub Desktop shows the files. Type a summary such as "first version", press <b>Commit to main</b>, then <b>Publish repository</b>. <b>Untick "Keep this code private"</b>: the repository must be Public, otherwise the app cannot read <code>accounts.json</code>.</li>
+<li><b>Build the APK.</b> On github.com open your repository → <b>Actions</b>. If it asks, press "I understand my workflows, enable them". The run "Build APK" takes 5 to 8 minutes. A green tick means it worked.</li>
+<li><b>Download.</b> Open the finished run, scroll to <b>Artifacts</b>, download <b>StartUp1-FlashCards-apk</b>, unzip it. Inside is <code>app-debug.apk</code>.</li>
+<li><b>Install and test on your own phone.</b> Send the APK to your phone, allow "install unknown apps", install. Open the app: it should show the free words, the 👤 button and the unlock screen with your Telegram and phone number.</li>
+</ol>
+<div class="box warn"><b>Never upload</b> <code>keys.json</code> or <code>students-backup.json</code> to GitHub. Keep them on your computer and make a second copy (flash drive or cloud). If <code>keys.json</code> is lost, you cannot create new accounts for this app.</div>
+
+<h2>Part 2 · Every time a student pays</h2>
+<ol>
+<li>The student opens the app → <b>Unlock more</b>, chooses the blocks, and sees the exact price. They transfer it to card <code>5022 2915 0004 5875</code> and press <b>Open Telegram</b>. A ready message with the amount, the username they want and their <b>device code</b> is sent to @M4JI6I (or they message +98 903 603 3090).</li>
+<li>Check that the payment arrived in your bank app.</li>
+<li>Open <code>Admin_Accounts.html</code> on your computer or phone. The first time, choose <code>keys.json</code> in box 1.</li>
+<li>In "New student": type the username, paste the <b>device code</b> from the student's message, tick the blocks they paid for (or "Select all blocks"). The page shows the price. Check it matches what they paid. Press <b>Create account</b>.</li>
+<li>Press <b>Copy (Persian)</b> and paste the message to the student on Telegram. It contains the username and password.</li>
+<li>Press <b>Download accounts.json</b>. On github.com open your repository → <b>Add file → Upload files</b>, drag the new <code>accounts.json</code> in, and press <b>Commit changes</b>. It is live in about 5 minutes. This does not rebuild the app.</li>
+<li>The student opens the app → 👤 → types the username and password → Sign in. They need internet for this first sign-in only.</li>
+<li>Press <b>Backup students</b> in the admin page now and then and keep the file safe.</li>
+</ol>
+
+<h2>Part 3 · One device only</h2>
+<div class="box">Each phone shows a <b>device code</b> in the app (on the Sign in screen). When you create an account you type that code. The account is locked to it: the same username and password will say "Wrong password, or this account belongs to another phone" on any other phone.</div>
+<ul>
+<li><b>Student gets a new phone, reinstalls, or clears the app data:</b> they send you the new device code. In the admin page press <b>Change phone</b> on their row, paste the code, then download and upload <code>accounts.json</code> again.</li>
+<li><b>Student forgets the password:</b> press <b>New password</b> on their row, upload <code>accounts.json</code>, and send the new password.</li>
+<li><b>Student buys more blocks later:</b> press <b>Add blocks</b> on their row. The page shows the price for the new blocks. Upload <code>accounts.json</code>. In the app they press 👤 → <b>Refresh my account</b>.</li>
+<li><b>Remove a student:</b> press <b>Delete</b> and upload <code>accounts.json</code>. They lose access the next time the app checks.</li>
+</ul>
+
+<h2>Part 4 · Good to know</h2>
+<ul>
+<li>Prices and the discount are in <code>www/config.js</code> (50,000 Toman per 10%, 15% off for unlocking everything left). The admin page has the same two numbers in box 1. Keep both the same.</li>
+<li>If you change the app itself (words, design), build a new APK (Part 1, steps 6 to 9). Students then install the new APK over the old one and keep their accounts and progress.</li>
+<li>Progress is saved on the student's phone. If they uninstall the app, the progress is lost (Settings → Backup).</li>
+<li>The audio files are not locked. Someone who unpacks the APK could listen to the locked words, but cannot read the words, meanings or examples.</li>
+<li>If GitHub is blocked for a student, the first sign-in fails. Ask me to move <code>accounts.json</code> to another host.</li>
+</ul>
+
+<h2>Problems and fixes</h2>
+<ul>
+<li><b>"Could not reach the account list":</b> the student has no internet, or the GitHub name in <code>config.js</code> is wrong, or the repository is private.</li>
+<li><b>Actions run is red:</b> open it and send me a screenshot of the red step.</li>
+<li><b>Device code not accepted in the admin page:</b> it has 10 letters and numbers, shown as XXXXX-XXXXX. Check for typos.</li>
+</ul>
+</div></body></html>

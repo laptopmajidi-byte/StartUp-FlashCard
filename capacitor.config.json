@@ -1,0 +1,7 @@
+{
+  "appId": "com.majidi.startup1flashcards",
+  "appName": "StartUp 1 Flash Cards",
+  "webDir": "www",
+  "backgroundColor": "#0a0a22",
+  "android": { "allowMixedContent": false }
+}
