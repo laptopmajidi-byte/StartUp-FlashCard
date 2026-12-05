@@ -1,8 +1,8 @@
 {
-  "name": "startup1-flashcards",
+  "name": "startup-flashcard",
   "version": "1.0.0",
   "private": true,
-  "description": "Majidi StartUp 1 Flash Cards",
+  "description": "Majidi StartUp Flash Card",
   "dependencies": {
     "@capacitor/android": "^6.1.2",
     "@capacitor/core": "^6.1.2"
