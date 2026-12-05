@@ -6,5 +6,5 @@ window.FC_CONFIG = {
   price: 50000,                        // Toman for every 10% block after the free one
   discount: 15,                        // % off when a student unlocks everything that is left
   // Replace YOUR_GITHUB_NAME and YOUR_REPO with your own names. The repository must be Public.
-  accountsUrls: ["https://raw.githubusercontent.com/laptopmajidi-byte/startup-flashcard/main/accounts.json"]
+accountsUrls: ["https://raw.githubusercontent.com/laptopmajidi-byte/StartUp-FlashCard/main/accounts.json"],
 };
